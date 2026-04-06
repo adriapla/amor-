@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Nuestra Historia ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Georgia', serif;
+        background: linear-gradient(to bottom, #1e1e2f, #3a3a6a);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+    }
+
+    .box {
+        max-width: 500px;
+        padding: 30px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+        backdrop-filter: blur(10px);
+        animation: fade 1.5s ease;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 1.3em;
+        min-height: 60px;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 20px;
+        background: #ff6b81;
+        color: white;
+        cursor: pointer;
+        font-size: 1em;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    @keyframes fade {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>Nuestra Historia ❤️</h1>
+    <p id="texto">Había una vez... dos personas que no sabían que sus vidas estaban a punto de cambiar ✨</p>
+    <button onclick="siguiente()">Continuar ➜</button>
+</div>
+
+<script>
+const historia = [
+    "Un día, el destino hizo que nos cruzáramos 💫",
+    "Al principio parecía algo normal cubata por aquí, cigarro por allá... pero no lo era",
+    "Poco a poco empezamos a conocernos 😌",
+    "Y sin darnos cuenta... empezaste a volverte especial ❤️",
+    "Tu sonrisa cambió mis días 😊",
+    "Tus mensajes se volvieron lo mejor de cada noche 🌙",
+    "Y entonces entendí algo...",
+    "Que no quería perderte nunca 💔",
+    "Que quería hacerte feliz todos los días 💖",
+    "Y que contigo... todo es mejor ✨",
+    "Así que hoy solo quiero decirte...",
+    "Te amo amor de mi vida❤️",
+    "POSDATA: ESPERO QUE TE GUSTE QUE ME LO E CURRADO EEEEEH"
+];
+
+    let paso = 0;
+
+    function siguiente() {
+    if (paso < historia.length) {
+        document.getElementById("texto").innerText = historia[paso];
+        paso++;
+    } else if (paso === historia.length) {
+        document.getElementById("texto").innerHTML = `
+            💖 TU Y YO 💖<br><br>
+            <img src="AMOR.jpeg" style="width:100%; border-radius:15px;">
+            <br><br>Te amo muchísimo ❤️
+        `;
+        paso++;
+    } else {
+        document.querySelector("button").style.display = "none";
+    }
+}
+</script>
+
+</body>
+
+</html>
